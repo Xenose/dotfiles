@@ -5,6 +5,7 @@
 # Read `man 5 sway` for a complete reference.
 
 include ~/.config/i3sway/common.conf
+include ~/.config/i3sway/wayland_bar.conf
 
 ### Output configuration
 #

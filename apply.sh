@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 set -eo pipefail
 
 SPATH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)"
