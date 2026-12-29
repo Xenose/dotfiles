@@ -38,20 +38,28 @@ export MOZ_ENABLE_WAYLAND=1
 # Program configs
 export DOCKER_CONFIG="$HOME/.config/docker"
 
-# Not all of my machines are AMD
-if grep -q "AMD" /proc/cpuinfo; then
-    export AMD_DEBUG="nongg,nodma"
-fi
-
 # 
 export GTK_IM_MODULE=fcitx
 export QT_IM_MODULE=fcitx
 export XMODIFIERS=@im=fcitx
 
+platform=$(uname)
+
+# Not all of my machines are AMD
+if [ "Linux" = "$platform"  ] && grep -q "AMD" /proc/cpuinfo; then
+    export AMD_DEBUG="nongg,nodma"
+fi
+
 # Starting the window manager...
 if [ -n "$SSH_TTY" ]; then
-    export TERM=linux
+    if [ "Linux" = "$platform" ]; then
+        export TERM=linux
+    fi
 elif [ "$(tty 2>/dev/null)" = "/dev/tty1" ]; then
     # exec start-hyprland
-    exec sway
+    if [ "Linux" = "$platform" ]; then
+        exec sway
+    else
+        exec startx
+    fi
 fi

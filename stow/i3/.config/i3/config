@@ -17,7 +17,15 @@ exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
 # and nm-applet is a desktop environment-independent system tray GUI for it.
 exec --no-startup-id nm-applet
 
+# Your preferred terminal emulator
+set $term kitty
+
+# Your preferred application launcher
+# set $menu wmenu-run
+set $menu 'dmenu_run'
+
 include ~/.config/i3sway/common.conf
+bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -B 'Yes, exit i3' 'i3-msg exit'"
 
 bar {
         status_command i3status

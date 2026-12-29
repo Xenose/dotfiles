@@ -16,6 +16,7 @@ case "$(uname)" in
     Linux)	alias ls='ls --group-directories-first --color' ;;
 esac
 
+alias ls='ls --color'
 alias ll='ls -l'
 alias la='ls -a'
 alias lla='ls -la'
