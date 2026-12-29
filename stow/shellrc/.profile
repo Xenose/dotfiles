@@ -55,11 +55,15 @@ if [ -n "$SSH_TTY" ]; then
     if [ "Linux" = "$platform" ]; then
         export TERM=linux
     fi
-elif [ "$(tty 2>/dev/null)" = "/dev/tty1" ]; then
+else
     # exec start-hyprland
     if [ "Linux" = "$platform" ]; then
-        exec sway
+        if [ "$(tty 2>/dev/null)" = "/dev/tty1" ]; then
+            exec sway
+        fi
     else
-        exec startx
+        if [ "$(tty 2>/dev/null)" = "/dev/ttyv0" ]; then
+            exec startx
+        fi
     fi
 fi
