@@ -1,5 +1,5 @@
 #!/bin/sh
-set -eo pipefail
+set -eu
 
 SPATH="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)"
 DOTFILES="${SPATH}/stow/"
