@@ -1,0 +1,50 @@
+{
+    "folders": [
+        {
+            "id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "name": "Folder Name"
+        }
+    ],
+
+    "items": [
+        {
+            "id": "yyyyyyyy-yyyy-yyyy-yyyy-yyyyyyyyyyyy",
+            "organizationId": null,
+            "folderId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "type": 1,
+            "reprompt": 0,
+            "name": "My Gmail Login",
+            "notes": "This is my gmail login for import.",
+            "favorite": false,
+            "collectionIds": null,
+
+            "login": {
+                "uris": [
+                    {
+                        "match": null,
+                        "uri": "https://mail.google.com"
+                    }
+                ],
+                "username": "myaccount@gmail.com",
+                "password": "myaccountpassword",
+                "totp": "otpauth://totp/my-secret-key"
+            },
+
+            "passwordHistory": [
+                {
+                    "lastUsedDate": "YYYY-MM-00T00:00:00.000Z",
+                    "password": "passwordValue"
+                }
+            ],
+            
+            "fields": [
+                {
+                    "name": "custom-field-1",
+                    "value": "custom-field-value",
+                    "type": 0
+                }
+            ]
+            
+        }
+    ]
+}
