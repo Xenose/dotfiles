@@ -32,8 +32,6 @@ export MANPAGER='nvim +Man!'
 # Misc
 export LANG=en_US.UTF-8 
 export LC_ALL=en_US.UTF-8
-export XDG_SESSION_TYPE=wayland
-export MOZ_ENABLE_WAYLAND=1
 
 # Program configs
 export DOCKER_CONFIG="$HOME/.config/docker"
@@ -56,14 +54,29 @@ if [ -n "$SSH_TTY" ]; then
         export TERM=linux
     fi
 else
-    # exec start-hyprland
-    if [ "Linux" = "$platform" ]; then
-        if [ "$(tty 2>/dev/null)" = "/dev/tty1" ]; then
-            exec sway
-        fi
-    else
-        if [ "$(tty 2>/dev/null)" = "/dev/ttyv0" ]; then
-            exec startx
-        fi
-    fi
+    current_tty="$(tty 2>/dev/null)"
+    wm_hook="${XDG_CONFIG_HOME}/local/wm.sh"
+
+    case "$current_tty" in
+        "/dev/tty1"|"/dev/ttyv0")
+            if [ -x "$wm_hook" ]; then
+                exec "$wm_hook"
+            else
+                case "$platform" in
+                    Linux)
+                        export XDG_SESSION_TYPE=wayland
+                        export MOZ_ENABLE_WAYLAND=1
+
+                        exec sway
+                        ;;
+                    FreeBSD|OpenBSD|NetBSD) # X11 / BSD defaults
+                        exec startx
+                        ;;
+                    SunOS) # OpenIndiana / illumos (X11)
+                        exec startx
+                        ;;
+                esac 
+            fi
+        ;;
+    esac
 fi

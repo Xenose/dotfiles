@@ -27,6 +27,8 @@ alias ....='cd ../../..'
 alias cls='clear'
 alias hyprland='Hyprland'
 
+alias copy='python3 ${HOME}/.local/scripts/copy/src/main.py'
+
 
 # End of lines configured by zsh-newuser-install
 case $- in
